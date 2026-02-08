@@ -1,0 +1,37 @@
+lzc-sdk-version: "0.1"
+name: Papermerge DMS
+package: xyz.mxue.papermerge
+version: 0.0.2
+description: Papermerge DMS 或简称 Papermerge 是一个开源文档管理系统 专为处理扫描文档（也称为数字档案）而设计。它 使用
+  OCR、索引从扫描中提取文本 它们并准备进行全文搜索。
+homepage: https://github.com/papermerge/papermerge-core
+author: papermerge
+application:
+  subdomain: papermerge
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://webapp.xyz.mxue.papermerge.lzcapp:80/
+services:
+  webapp:
+    image: registry.lazycat.cloud/mxuexxmy/papermerge/papermerge:b26418d60e4d1d4f
+    user: root
+    environment:
+      - PAPERMERGE__SECURITY__SECRET_KEY=12345
+      - PAPERMERGE__AUTH__USERNAME=admin
+      - PAPERMERGE__AUTH__PASSWORD=admin
+      - PAPERMERGE__DATABASE__URL=postgresql://coco:jumbo@webapp-db:5432/pmgdb
+    depends_on:
+      - webapp-db
+  webapp-db:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:021d7d217750a1b9
+    user: root
+    environment:
+      - POSTGRES_PASSWORD=jumbo
+      - POSTGRES_DB=pmgdb
+      - POSTGRES_USER=coco
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data/

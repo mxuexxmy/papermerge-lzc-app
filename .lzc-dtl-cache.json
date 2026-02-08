@@ -1,0 +1,56 @@
+{
+  "name": "Papermerge DMS",
+  "package": "xyz.mxue.papermerge",
+  "description": "Papermerge DMS 或简称 Papermerge 是一个开源文档管理系统 专为处理扫描文档（也称为数字档案）而设计。它 使用 OCR、索引从扫描中提取文本 它们并准备进行全文搜索。",
+  "homepage": "https://github.com/papermerge/papermerge-core",
+  "author": "papermerge",
+  "app_features": [],
+  "subdomain": "papermerge",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "papermerge_8000_8000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    },
+    "webapp_12000_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_papermerge_papermerge": {
+    "originalImage": "papermerge/papermerge",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/papermerge/papermerge:f3b1d8f73892eedd",
+    "timestamp": "2025-03-09T02:45:06.336Z"
+  },
+  "image_bitnami_postgresql_14.4.0": {
+    "originalImage": "bitnami/postgresql:14.4.0",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/bitnami/postgresql:7e7ebb082031cbe2",
+    "timestamp": "2025-03-09T02:45:39.926Z"
+  },
+  "papermerge-db_volume_/var/lib/postgresql/data/_action": "emptyDir",
+  "papermerge-db_volume_/var/lib/postgresql/data/_location": "app_data",
+  "image_papermerge_papermerge_3.4.1": {
+    "originalImage": "papermerge/papermerge:3.4.1",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/papermerge/papermerge:b26418d60e4d1d4f",
+    "timestamp": "2025-03-30T14:44:31.874Z"
+  },
+  "image_postgres_16.1": {
+    "originalImage": "postgres:16.1",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:021d7d217750a1b9",
+    "timestamp": "2025-03-30T14:45:37.071Z"
+  },
+  "webapp-db_volume_pgdata_/var/lib/postgresql/data/_action": "emptyDir",
+  "webapp-db_volume_/var/lib/postgresql/data/_location": "app_data"
+}
